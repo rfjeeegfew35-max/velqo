@@ -1,0 +1,2 @@
+- [Security patterns](security-patterns.md) — all routes use requireAuth middleware; userId always from session, never from body/query; rate limiting in app.ts
+- [DB schema push](db-schema.md) — always run `pnpm --filter @workspace/db run push` after schema changes; tables don't auto-create

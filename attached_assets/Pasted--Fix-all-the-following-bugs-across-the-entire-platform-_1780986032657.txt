@@ -1,0 +1,29 @@
+"Fix all the following bugs across the entire platform. Go through each one carefully:
+1. Instagram - Add DM Rule not working:
+Clicking '+ Add DM Rule' button does nothing. Fix it to open a modal/form where user can add a new keyword and auto-reply message. Save it to the database and show it in the list immediately.
+2. Instagram - Edit button not working:
+Clicking 'Edit' on existing DM rules does nothing. Fix it to open an editable form with the current values pre-filled. Allow user to update and save changes to the database.
+3. Instagram - Auto DM Reply toggle not saving:
+When user turns OFF the Auto DM Reply toggle, it turns back ON automatically after a few seconds. Fix this by saving the toggle state to the database immediately when changed. On page load, read the saved state from database and set the toggle accordingly. Never override the user's saved preference.
+4. Facebook - Auto Comment Reply not working:
+The auto comment reply feature does nothing. This requires ManyChat API integration. For now, save the rules to database and show a proper message: 'Connect your Facebook page with ManyChat API key to activate auto replies.'
+5. Facebook - Auto Inbox Reply not working:
+Same as above. Save settings to database. Show proper connection instructions.
+6. Facebook - Add Rule in Comments not saving:
+Clicking '+ Add Rule' does nothing. Fix it to open a form, save keyword + auto reply to database, and show in the list.
+7. Facebook - Scheduler Post not working:
+Clicking 'Schedule Post' button does nothing. Fix it to save the post content and scheduled date/time to the database and show it in the scheduled posts list with 'scheduled' status.
+8. Facebook - Delete post not working:
+Fix the delete button on scheduled posts to remove the post from database and update the list.
+9. Facebook & Instagram - Connect button not working:
+The 'Connect Facebook' and 'Connect Instagram' buttons need ManyChat API key to work. When user clicks connect, show a modal asking for ManyChat API key. Save it to the database. Show connected status after saving.
+10. Instagram - Comment Auto Reply missing:
+Add a Comment Auto Reply section to Instagram page similar to Facebook, with keyword trigger and auto reply fields, Add Rule button, and list of saved rules.
+11. AI Voice Generator - optimize credits:
+The AI Voice Generator should use the cheapest possible TTS API. Use Google Cloud TTS free tier or ElevenLabs free tier (10,000 characters/month free). Show the user how many free credits they have remaining.
+Important rules for all fixes:
+
+All toggle states must be saved to database immediately and loaded on page refresh
+All Add/Edit/Delete actions must update the database and reflect in UI without page reload
+Show proper loading states and success/error messages for every action
+Do not reset any user settings on page reload"**

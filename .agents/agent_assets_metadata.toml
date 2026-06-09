@@ -1,0 +1,20 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "QMYufoZ8EqmyCnkpilHfn"
+uri = "file://velqo-ai-2.0.tar.gz"
+type = "unspecified"
+title = "Velqo AI 2.0 — Full Project Archive"
+
+[[outputs]]
+id = "YzJQ4EYaskt3xzhC4mgeA"
+uri = "file://velqo-project.tar.gz"
+type = "unspecified"
+title = "Velqo AI 2.0 — Full Project Source Code"
+
+[[outputs]]
+id = "QiYeQQOfQUi1gMrIN4tJB"
+uri = "file://velqo-ai-2.0.zip"
+type = "unspecified"
+title = "Velqo AI 2.0 — Full Project Source"

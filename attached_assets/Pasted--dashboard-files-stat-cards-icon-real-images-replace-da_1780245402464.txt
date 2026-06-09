@@ -1,0 +1,58 @@
+"সব dashboard files এ stat cards এর উপরের icon গুলো real images দিয়ে replace করো। প্রতিটা dashboard এর জন্য আলাদা করে করো:
+WhatsApp Dashboard:
+Messages stat → WhatsApp icon: https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg
+Auto Reply stat → https://cdn-icons-png.flaticon.com/512/1041/1041916.png
+Customers stat → https://cdn-icons-png.flaticon.com/512/1077/1077012.png
+Revenue stat → https://cdn-icons-png.flaticon.com/512/2460/2460471.png
+Facebook Dashboard:
+Page Likes → Facebook icon: https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg
+Post Reach → https://cdn-icons-png.flaticon.com/512/2920/2920277.png
+Comments → https://cdn-icons-png.flaticon.com/512/1041/1041916.png
+Messages → https://cdn-icons-png.flaticon.com/512/1384/1384143.png
+Instagram Dashboard:
+Followers → Instagram icon: https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png
+Post Reach → https://cdn-icons-png.flaticon.com/512/2920/2920277.png
+DMs → https://cdn-icons-png.flaticon.com/512/1041/1041916.png
+Auto Replies → https://cdn-icons-png.flaticon.com/512/4712/4712109.png
+TikTok Dashboard:
+Total Videos → TikTok icon: https://cdn-icons-png.flaticon.com/512/3046/3046121.png
+Total Views → https://cdn-icons-png.flaticon.com/512/709/709612.png
+Followers → https://cdn-icons-png.flaticon.com/512/1077/1077012.png
+Likes → https://cdn-icons-png.flaticon.com/512/833/833472.png
+YouTube Dashboard:
+Total Videos → YouTube icon: https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg
+Total Views → https://cdn-icons-png.flaticon.com/512/709/709612.png
+Subscribers → https://cdn-icons-png.flaticon.com/512/3119/3119338.png
+Watch Hours → https://cdn-icons-png.flaticon.com/512/2088/2088617.png
+Email Dashboard:
+Subscribers → https://cdn-icons-png.flaticon.com/512/1077/1077012.png
+Emails Sent → Email icon: https://cdn-icons-png.flaticon.com/512/561/561127.png
+Open Rate → https://cdn-icons-png.flaticon.com/512/709/709612.png
+Click Rate → https://cdn-icons-png.flaticon.com/512/1828/1828884.png
+AI Content Writer:
+Content Created → https://cdn-icons-png.flaticon.com/512/3652/3652191.png
+Words Generated → https://cdn-icons-png.flaticon.com/512/1041/1041916.png
+Time Saved → https://cdn-icons-png.flaticon.com/512/2088/2088617.png
+Languages → https://cdn-icons-png.flaticon.com/512/740/740922.png
+AI Voice Generator:
+Generated → https://cdn-icons-png.flaticon.com/512/4384/4384274.png
+Languages → https://cdn-icons-png.flaticon.com/512/740/740922.png
+Voice Types → https://cdn-icons-png.flaticon.com/512/1077/1077114.png
+Downloads → https://cdn-icons-png.flaticon.com/512/2985/2985150.png
+AI Lead Generator:
+Total Leads → https://cdn-icons-png.flaticon.com/512/3135/3135715.png
+Hot Leads → https://cdn-icons-png.flaticon.com/512/785/785116.png
+Conversion → https://cdn-icons-png.flaticon.com/512/2920/2920277.png
+Avg Score → https://cdn-icons-png.flaticon.com/512/1828/1828884.png
+Invoice Dashboard:
+Total Revenue → https://cdn-icons-png.flaticon.com/512/2460/2460471.png
+Pending → https://cdn-icons-png.flaticon.com/512/2088/2088617.png
+Overdue → https://cdn-icons-png.flaticon.com/512/785/785116.png
+Invoices → https://cdn-icons-png.flaticon.com/512/2489/2489756.png
+Order Management:
+Total Orders → https://cdn-icons-png.flaticon.com/512/2331/2331717.png
+Revenue → https://cdn-icons-png.flaticon.com/512/2460/2460471.png
+Pending → https://cdn-icons-png.flaticon.com/512/2088/2088617.png
+Delivered → https://cdn-icons-png.flaticon.com/512/190/190411.png
+প্রতিটা icon এ style: {{width:'36px', height:'36px', objectFit:'contain', filter:'drop-shadow(0 0 8px COLOR)', marginBottom:'8px'}}
+Sidebar touch করবে না।"

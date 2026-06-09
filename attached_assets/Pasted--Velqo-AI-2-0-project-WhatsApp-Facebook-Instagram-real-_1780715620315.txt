@@ -1,0 +1,179 @@
+আমার Velqo AI 2.0 project এ WhatsApp, 
+Facebook, Instagram তিনটা real করতে হবে।
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PACKAGE INSTALL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+pnpm add @whiskeysockets/baileys qrcode 
+pino @hapi/boom axios qrcode-terminal
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+DATABASE TABLES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PostgreSQL এ এই tables বানাও:
+
+CREATE TABLE IF NOT EXISTS whatsapp_sessions (
+  id SERIAL PRIMARY KEY,
+  user_id VARCHAR(255) UNIQUE NOT NULL,
+  phone_number VARCHAR(50),
+  status VARCHAR(50) DEFAULT 'disconnected',
+  connected_at TIMESTAMP,
+  created_at TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS facebook_accounts (
+  id SERIAL PRIMARY KEY,
+  user_id VARCHAR(255) UNIQUE NOT NULL,
+  page_id VARCHAR(255),
+  access_token TEXT,
+  page_name VARCHAR(255),
+  connected_at TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS instagram_accounts (
+  id SERIAL PRIMARY KEY,
+  user_id VARCHAR(255) UNIQUE NOT NULL,
+  account_id VARCHAR(255),
+  access_token TEXT,
+  username VARCHAR(255),
+  connected_at TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS auto_reply_rules (
+  id SERIAL PRIMARY KEY,
+  user_id VARCHAR(255) NOT NULL,
+  platform VARCHAR(50) NOT NULL,
+  keyword VARCHAR(255) NOT NULL,
+  reply TEXT NOT NULL,
+  is_active BOOLEAN DEFAULT true,
+  created_at TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS message_logs (
+  id SERIAL PRIMARY KEY,
+  user_id VARCHAR(255) NOT NULL,
+  platform VARCHAR(50) NOT NULL,
+  from_number VARCHAR(255),
+  message TEXT,
+  reply TEXT,
+  created_at TIMESTAMP DEFAULT NOW()
+);
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. WHATSAPP - Baileys
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+api-server/whatsapp.ts বানাও:
+- connectWhatsApp(userId): QR generate, 
+  session ./sessions/userId তে save
+- getQRCode(userId): base64 image return
+- getConnectionStatus(userId): status return
+- incoming message receive করে DB log করে
+- auto_reply_rules table থেকে keyword 
+  match করে real reply পাঠায়
+- getWhatsAppStats(userId): real counts
+
+server.ts এ routes:
+POST /api/whatsapp/connect
+GET  /api/whatsapp/qr/:userId
+GET  /api/whatsapp/status/:userId
+GET  /api/whatsapp/stats/:userId
+POST /api/whatsapp/send
+POST /api/whatsapp/disconnect
+
+WhatsApp.tsx update:
+- Connect বাটন চাপলে API call করবে
+- প্রতি 2s এ QR poll করবে
+- QR আসলে img দেখাবে
+- connected হলে সবুজ tick
+- real stats দেখাবে
+- সব fake numbers সরাও
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2. FACEBOOK - ManyChat API
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+api-server/facebook.ts বানাও:
+
+ManyChat API base: 
+https://api.manychat.com
+
+- connectFacebook(userId, manychatApiKey):
+  API key DB তে save করে
+  GET /fb/page/getInfo দিয়ে page info নেয়
+
+- getFacebookStats(userId):
+  GET /fb/page/getInfo থেকে 
+  subscriber count, page name নেয়
+  message_logs থেকে real counts নেয়
+
+- sendFacebookMessage(userId, subscriberId, text):
+  POST /fb/sending/sendContent দিয়ে
+  real message পাঠায়
+
+- handleFacebookAutoReply(userId, from, text):
+  auto_reply_rules থেকে keyword match করে
+  ManyChat দিয়ে real reply পাঠায়
+
+server.ts এ routes:
+POST /api/facebook/connect 
+  (body: userId, manychatApiKey)
+GET  /api/facebook/stats/:userId
+POST /api/facebook/send
+POST /api/facebook/webhook
+
+Facebook.tsx update:
+- "Connect Facebook" বাটন চাপলে 
+  ManyChat API key input দেখাবে
+- Key save হলে page info দেখাবে
+- real stats দেখাবে
+- সব fake numbers সরাও
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+3. INSTAGRAM - ManyChat API
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+api-server/instagram.ts বানাও:
+
+ManyChat Instagram API:
+- connectInstagram(userId, manychatApiKey):
+  same ManyChat key দিয়ে IG connect করে
+  GET /ig/page/getInfo দিয়ে account info
+
+- getInstagramStats(userId):
+  GET /ig/page/getInfo থেকে
+  followers, username নেয়
+  message_logs থেকে DM counts নেয়
+
+- sendInstagramDM(userId, subscriberId, text):
+  POST /ig/sending/sendContent দিয়ে
+  real DM পাঠায়
+
+- handleInstagramAutoReply(userId, from, text):
+  keyword match করে real DM reply
+
+server.ts এ routes:
+POST /api/instagram/connect
+GET  /api/instagram/stats/:userId
+POST /api/instagram/send
+POST /api/instagram/webhook
+
+Instagram.tsx update:
+- Facebook connected থাকলে
+  "Connect Instagram" বাটন দেখাবে
+- Same ManyChat key use করবে
+- real followers দেখাবে
+- সব fake numbers সরাও
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+.env এ add করো
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+MANYCHAT_API_KEY=
+WEBHOOK_VERIFY_TOKEN=velqo_secret_2024
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+IMPORTANT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+- সব dashboard এ loading spinner রাখো
+- Error হলে "Reconnect" বাটন দেখাবে
+- Connected থাকলে সবুজ "All systems 
+  online" দেখাবে
+- Disconnected হলে লাল warning দেখাবে
+- সব fake/hardcoded data সরাও

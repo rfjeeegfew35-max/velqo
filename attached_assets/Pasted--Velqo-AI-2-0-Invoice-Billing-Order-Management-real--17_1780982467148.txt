@@ -1,0 +1,208 @@
+আমার Velqo AI 2.0 এ Invoice & Billing 
+এবং Order Management real করতে হবে।
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━
+DATABASE TABLES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━
+CREATE TABLE IF NOT EXISTS customers (
+  id SERIAL PRIMARY KEY,
+  user_id VARCHAR(255) NOT NULL,
+  name VARCHAR(255) NOT NULL,
+  email VARCHAR(255),
+  phone VARCHAR(50),
+  address TEXT,
+  created_at TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS orders (
+  id SERIAL PRIMARY KEY,
+  user_id VARCHAR(255) NOT NULL,
+  customer_id INTEGER REFERENCES customers(id),
+  order_number VARCHAR(50) UNIQUE,
+  status VARCHAR(50) DEFAULT 'pending',
+  items JSONB,
+  subtotal DECIMAL(10,2),
+  discount DECIMAL(10,2) DEFAULT 0,
+  total DECIMAL(10,2),
+  payment_method VARCHAR(50),
+  payment_status VARCHAR(50) DEFAULT 'unpaid',
+  notes TEXT,
+  created_at TIMESTAMP DEFAULT NOW(),
+  updated_at TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS invoices (
+  id SERIAL PRIMARY KEY,
+  user_id VARCHAR(255) NOT NULL,
+  order_id INTEGER REFERENCES orders(id),
+  invoice_number VARCHAR(50) UNIQUE,
+  customer_name VARCHAR(255),
+  customer_phone VARCHAR(50),
+  customer_address TEXT,
+  items JSONB,
+  subtotal DECIMAL(10,2),
+  discount DECIMAL(10,2) DEFAULT 0,
+  tax DECIMAL(10,2) DEFAULT 0,
+  total DECIMAL(10,2),
+  status VARCHAR(50) DEFAULT 'unpaid',
+  due_date TIMESTAMP,
+  paid_at TIMESTAMP,
+  created_at TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS products (
+  id SERIAL PRIMARY KEY,
+  user_id VARCHAR(255) NOT NULL,
+  name VARCHAR(255) NOT NULL,
+  price DECIMAL(10,2),
+  unit VARCHAR(50),
+  stock INTEGER DEFAULT 0,
+  created_at TIMESTAMP DEFAULT NOW()
+);
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. ORDER MANAGEMENT - BACKEND
+━━━━━━━━━━━━━━━━━━━━━━━━━━━
+api-server/orders.ts বানাও:
+
+GET  /api/orders - সব orders
+POST /api/orders - নতুন order
+PUT  /api/orders/:id - update
+DELETE /api/orders/:id - delete
+GET  /api/orders/stats - 
+     total orders, revenue,
+     pending, delivered counts
+PUT  /api/orders/:id/status -
+     status change:
+     pending → confirmed → 
+     processing → shipped → 
+     delivered → cancelled
+
+Auto order number generate:
+VLQ-2024-0001 format এ
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2. INVOICE - BACKEND
+━━━━━━━━━━━━━━━━━━━━━━━━━━━
+api-server/invoices.ts বানাও:
+
+GET  /api/invoices - সব invoices
+POST /api/invoices - নতুন invoice
+PUT  /api/invoices/:id - update
+GET  /api/invoices/:id/pdf - 
+     PDF generate করবে
+PUT  /api/invoices/:id/paid -
+     paid mark করবে
+
+Auto invoice number:
+INV-2024-0001 format এ
+
+PDF generation:
+pnpm add pdfkit
+Professional invoice PDF:
+- Company logo/name উপরে
+- Invoice number, date
+- Customer details
+- Items table
+- Subtotal, discount, tax, total
+- Payment status
+- Velqo AI watermark
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━
+3. PRODUCTS - BACKEND
+━━━━━━━━━━━━━━━━━━━━━━━━━━━
+GET  /api/products - product list
+POST /api/products - add product
+PUT  /api/products/:id - update
+DELETE /api/products/:id - delete
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━
+4. ORDER MANAGEMENT - FRONTEND
+━━━━━━━━━━━━━━━━━━━━━━━━━━━
+OrderManagement.tsx update করো:
+
+Dashboard stats cards:
+- Total Orders (real DB থেকে)
+- Pending Orders
+- Total Revenue ৳
+- Delivered Orders
+
+Orders table:
+- Order number, customer name
+- Items, total amount
+- Status badge (color coded):
+  pending=yellow, confirmed=blue,
+  processing=purple, shipped=cyan,
+  delivered=green, cancelled=red
+- Status change dropdown
+- View/Edit/Delete buttons
+- Search by order number/customer
+- Filter by status
+- Date range filter
+
+New Order Modal:
+- Customer name, phone, address
+- Add items (product select + qty)
+- Auto calculate total
+- Payment method: 
+  bKash, Nagad, Cash, Bank
+- Notes field
+- Save করলে auto invoice create
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━
+5. INVOICE - FRONTEND
+━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Invoice.tsx update করো:
+
+Stats cards:
+- Total Invoices
+- Paid Invoices  
+- Unpaid Invoices
+- Total Revenue
+
+Invoice list table:
+- Invoice number, customer
+- Amount, status, due date
+- Paid=green, Unpaid=red, 
+  Overdue=orange badge
+- Download PDF button
+- Mark as Paid button
+- Send via WhatsApp button
+  (WhatsApp এ invoice link পাঠাবে)
+
+New Invoice Modal:
+- Customer details input
+- Add items with price
+- Discount % input
+- Tax % input  
+- Auto total calculate
+- Due date picker
+- Preview before save
+
+Invoice Preview:
+- Professional PDF preview
+- Company name/logo
+- All details সুন্দরভাবে
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━
+6. WHATSAPP INTEGRATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Order status change হলে 
+automatically WhatsApp message:
+
+"আপনার অর্ডার #VLQ-2024-0001 
+এর status আপডেট হয়েছে: Shipped ✅
+ট্র্যাক করুন: velqo.com/track"
+
+Invoice create হলে WhatsApp এ:
+"আপনার Invoice #INV-2024-0001
+Amount: ৳2,500
+বিকাশ: 01XXXXXXXXX
+Due: 30 Dec 2024"
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SAMPLE DATA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━
+৫টা sample order এবং 
+৫টা sample invoice add করো
+যাতে dashboard এ data দেখা যায়

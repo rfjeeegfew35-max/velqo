@@ -1,0 +1,31 @@
+"Fix all broken features across the entire platform. Here is everything that needs to be fixed:
+1. YouTube Automation - Nothing works:
+
+Schedule Video button does nothing → save to database and show in scheduled list
+Comment Manager 'Enable Auto-Reply' button does nothing → save state to database
+'Reply to All Pending' button does nothing → mark all comments as replied in database
+Keyword Research Search button does nothing → use YouTube Data API v3 (free tier) to fetch real keyword suggestions. If no API key, use Claude AI to generate keyword suggestions
+AI Thumbnail Generator 'Generate Thumbnail with AI' does nothing → use Claude AI API to generate a thumbnail concept description, then create an SVG thumbnail preview based on the title and style selected
+YouTube Connect button does nothing → show a modal to enter YouTube API key and save to database
+
+2. Facebook Automation - Nothing works:
+
+All toggle states reset on page reload → save all toggle states to Supabase database immediately on change
+Add Rule button does nothing → open modal, save to database, show in list
+Edit button does nothing → open pre-filled modal, update database
+Schedule Post button does nothing → save post + date to database, show in list
+Delete post does nothing → remove from database, update list
+Connect Facebook button → save ManyChat API key to database
+
+3. Instagram Automation - Nothing works:
+
+Add DM Rule button does nothing → open modal, save to database
+Edit button does nothing → open pre-filled form
+Auto DM Reply toggle resets → save state to database immediately
+Connect Instagram → save ManyChat API key
+
+4. UI is too large/zoomed on PC:
+Add this to the global CSS: set base font-size to 14px, reduce all padding and margins by 15%, make the sidebar narrower (200px instead of 250px), reduce dashboard card sizes slightly so everything fits better on a standard 1366x768 screen without horizontal scrolling
+5. General rule for ALL features:
+Every button click must do something visible — either save to database, show a modal, show a success message, or show an error. No button should be completely non-functional. Every toggle state must persist after page reload by saving to Supabase.
+Fix everything completely. Test each feature after fixing."**

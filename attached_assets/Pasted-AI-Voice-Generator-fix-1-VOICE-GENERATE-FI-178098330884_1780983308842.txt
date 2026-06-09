@@ -1,0 +1,86 @@
+AI Voice Generator এ ২টা সমস্যা 
+fix করতে হবে:
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. VOICE GENERATE FIX
+━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Voice generate কাজ করছে না।
+Real text-to-speech API connect করো।
+
+Free API use করো:
+- Google Cloud TTS অথবা
+- ElevenLabs free tier অথবা  
+- ResponsiveVoice (free) অথবা
+- Browser built-in Web Speech API
+  (একদম free, no API key লাগে না)
+
+Web Speech API দিয়ে করো:
+Frontend এ এই code:
+
+const synth = window.speechSynthesis;
+
+function generateVoice(text, lang, voiceType) {
+  const utterance = new SpeechSynthesisUtterance(text);
+  
+  // Language set
+  if (lang === 'bangla') {
+    utterance.lang = 'bn-BD';
+  } else {
+    utterance.lang = 'en-US';
+  }
+  
+  // Voice select
+  const voices = synth.getVoices();
+  const voice = voices.find(v => 
+    v.lang.includes(utterance.lang)
+  );
+  if (voice) utterance.voice = voice;
+  
+  utterance.rate = speed; // 0.5 to 2
+  utterance.pitch = pitch; // 0 to 2
+  
+  synth.speak(utterance);
+}
+
+MP3 download এর জন্য:
+MediaRecorder API use করো
+generate করার সময় audio record করো
+তারপর MP3 হিসেবে download দাও
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━
+2. DEMO DATA সরাও
+━━━━━━━━━━━━━━━━━━━━━━━━━━━
+এখন hardcoded fake data আছে:
+- 142 Generated (fake)
+- 89 Downloads (fake)
+- History তে fake entries
+
+Fix করো:
+- voice_history table বানাও:
+  CREATE TABLE IF NOT EXISTS 
+  voice_history (
+    id SERIAL PRIMARY KEY,
+    user_id VARCHAR(255) NOT NULL,
+    text TEXT NOT NULL,
+    voice_type VARCHAR(50),
+    language VARCHAR(50),
+    duration VARCHAR(20),
+    created_at TIMESTAMP DEFAULT NOW()
+  );
+
+- Stats real DB থেকে নাও:
+  GET /api/voice/stats/:userId
+  SELECT COUNT(*) as generated,
+  COUNT(*) as downloads
+  FROM voice_history 
+  WHERE user_id=$1
+
+- History real DB থেকে নাও:
+  GET /api/voice/history/:userId
+  SELECT * FROM voice_history
+  WHERE user_id=$1
+  ORDER BY created_at DESC
+
+- Generate করলে DB তে save হবে
+- নতুন user এর জন্য 0 দেখাবে
+- Fake 142, 89 numbers সরাও
